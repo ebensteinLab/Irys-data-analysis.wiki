@@ -46,15 +46,16 @@ QX22	0.0663
 ```
 This follows the format described above:
 
-**0** general molecule information<br/>
-**1** channel 1 label positions<br/>
-**2** channel 2 label positions<br/>
-**QX11** channel 1 labels SNRs<br/>
-**QX12** channel 2 labels SNRs<br/>
-**QX21** channel 1 labels average intensities<br/>
-**QX22** channel 2 labels average intensities<br/>
+**0** general molecule information\
+**1** channel 1 label positions\
+**2** channel 2 label positions\
+**QX11** channel 1 labels SNRs\
+**QX12** channel 2 labels SNRs\
+**QX21** channel 1 labels average intensities\
+**QX22** channel 2 labels average intensities
 
 ### Importing into IrysView
 
 ### Molecule Quality Report (MQR)
+Running an MQR is essentially aligning the single molecules to a reference. As the company's main goal was to create assemblies, this feature seems to have been originally designed as an intermediate step to evaluate the quality of the acquired data. 
   
