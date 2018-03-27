@@ -101,8 +101,8 @@ Following is an explanation regarding each field:
 * **XmapEntryID:** A serial number given to each molecule based on the order molecules were written to the file. If you run an MQR twice on the same data set, this number may change.
 * **QryContigID:** Molecule ID, in accordance with its ID in the BNX file used. If you run an MQR twice on the same data set, this ID will remain constant. Use this field to search for specific molecules by ID.
 * **RefContigID:** ID of the reference contig the molecule aligned to, as detailed in the r_cmap and its corresponding key file. When aligning to a genomic reference, this will be the ID of the chromosome the molecule aligned to.
-* **QryStartPos:** The position, in bp, from the beginning of the molecule where the aligned segment begins. Note that there may be a segment at the beginning of the molecule that did not align.
-* **QryEndPos:** The position, in bp, from the beginning of the molecule where the aligned segment ends. Note that there may be a segment at the end of the molecule that did not align.
+* **QryStartPos:** The position, in bp, from the beginning of the molecule where the aligned segment begins (position along molecule of the first aligned label). Note that there may be a segment at the beginning of the molecule that did not align.
+* **QryEndPos:** The position, in bp, from the beginning of the molecule where the aligned segment ends (position along molecule of the last label aligned). Note that there may be a segment at the end of the molecule that did not align.
 * **RefStartPos:** The position, in bp, from the beginning of the reference contig (i.e. chromosome) where alignment of the molecule begins.
 * **RefEndPos:** The position, in bp, from the beginning of the reference contig (i.e. chromosome) where alignment of the molecule ends.
 * **Orientation:** Was the molecule aligned in the label order as detected (first label in BNX was aligned upstream), or was it flipped (last label in BNX was aligned upstream) ? can be either `+` or `-`, respectively.
