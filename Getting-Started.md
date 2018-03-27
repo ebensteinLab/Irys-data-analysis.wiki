@@ -54,6 +54,8 @@ This follows the format described above:
 **QX21** channel 1 labels average intensities\
 **QX22** channel 2 labels average intensities
 
+#### Tracing molecule IDs in merged BNX files
+
 ### Importing into IrysView & swapping channels
 
 ### Molecule Alignment: Molecule Quality Report (MQR)
