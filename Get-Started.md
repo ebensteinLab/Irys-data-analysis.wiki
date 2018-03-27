@@ -57,5 +57,16 @@ This follows the format described above:
 ### Importing into IrysView
 
 ### Molecule Quality Report (MQR)
-Running an MQR is essentially aligning the single molecules to a reference. As the company's main goal was to create assemblies, this feature seems to have been originally designed as an intermediate step to evaluate the quality of the acquired data. 
+Running an MQR is essentially aligning single molecules to a reference.<br/>
+As the company's main goal was to create assemblies, this feature seems to have been originally designed as an intermediate step to evaluate the quality of the acquired data (hence the name). However, you can use its results as single molecule alignment results, for example to create alignment-based genome-wide profiles.<br/>
+Remember that like any alignment, molecules with extreme deviations from the reference will be discarded, so you might miss regions with copy numbers or structural variations.
+
+To run an alignment, you will need:
+1. A reference fasta file, processed into a refernce cmap. You can either pre-process the file, or do it by loading the fasta file into IrysView.
+2. A BNX file containing the molecules to be aligned.
+
+Alignments can be run either from IrysView, or directly on the command line. 
+
+#### xmap file format
+#### cmap file format
   
