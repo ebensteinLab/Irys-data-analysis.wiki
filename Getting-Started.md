@@ -67,6 +67,13 @@ To run an alignment, you will need:
 
 Alignments can be run either from IrysView, or directly on the command line. 
 
-#### xmap file format
 #### cmap file format
-  
+
+#### xmap file format
+An **xmap** file represents an alignment, or a comparison, between two **cmap** files. The xmap file produced in an MQR details the comparison between the reference, represented as an **r_cmap** file , and the molecules, represented as a **q_cmap**.<br/>
+The xmap file can also be divided into a **header** (all lines starting with `#`), and a **body** consisting of tab-delimited lines detailing the information regarding aligned molecules, one line per molecule.<br/>
+Information regarding each aligned molecule contains the following data, as described in the file header:
+```
+#h XmapEntryID	QryContigID	RefContigID	QryStartPos	QryEndPos	RefStartPos	RefEndPos	Orientation	Confidence	HitEnum	QryLen	RefLen	LabelChannel	Alignment
+#f int        	int        	int        	float      	float    	float      	float    	string     	float     	string 	float 	float 	int         	string    
+```
