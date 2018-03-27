@@ -55,8 +55,32 @@ This follows the format described above:
 **QX22** channel 2 labels average intensities
 
 #### Tracing molecule IDs in merged BNX files
+During the course of an analysis, molecule IDs are subject to several changes:
+* Images are first processed scan by scan, and a separate BNX file is produced for each. Molecules in each scan are numbered serially, and this number is used as the molecule ID. However, when moving from scan to scan numbering is reset, and starts again at 1. This means that two molecules acquired in the same run but in different scans can have the same ID.
+* Scan-by-scan BNX files are then merged into one large BNX file of the entire run (the **Molecules.bnx** file). Since molecules from different scans have the same ID, but in the complete run's BNX the molecule IDs need to be distinct, molecules are re-numbered and are given new molecule IDs. **This is the first ID change.**
+* BNX files from different runs can then be _merged_ to create a **merged BNX file** (see next section). Since molecules detected in different runs can have the same ID (as molecules in each run were numbered separately), during this merge molecules are again re-numbered and given new molecule IDs. **This is the second ID change.**
 
-### Importing into IrysView & swapping channels
+**But what if you need to trace a molecule from the merged BNX file to the run or scan BNX file?**
+
+Sometimes you will need to trace a molecule ID from the merged BNX to the original scan or run BNX, for example if you want to find the FOV a specific molecule was detected in. This is possible using the following information in the BNX:
+
+First, each run merged into the complete BNX is given a run ID, present in the `# Run Data` lines in the header:
+```
+#rh	SourceFolder	InstrumentSerial	Time	NanoChannelPixelsPerScan	StretchFactor	BasesPerPixel	NumberofScans	ChipId	Flowcell	LabelSNRFilterType	MinMoleculeLength	MinLabelSNR	RunId
+```
+The value in the `RunId` field (the last field) is unique to each run, and provides the link between the molecule and the run it originated from, as written in the `SourceFolder` field (the first field).
+
+Now, looking at the last few fields given for the molecules (see above), there are three relevant fields for tracing the molecules: `OriginalMoleculeId`, `ScanNumber`, and `RunId`.
+1. Using the `RunId` field and the `# Run Data` lines in the header, we can locate the molecule's original run.
+2. Using the `ScanNumber` field, we can know in which scan the molecule was detected in, in that specific run.
+3. Using the `OriginalMoleculeId` field, we can know the molecule's ID in the original **scan** BNX.
+For example, a molecule with the following molecule details line from a merged BNX file:
+```
+0       6504    127943.2        0.050000        10.500  4       4       1      -1       20249,12227,12/3/2015,850020823 1       2       381
+```
+is the molecule with ID 4 in scan 1, run 2.          
+
+### Importing into IrysView, swapping channels & merging BNX files
 
 ### Molecule Alignment: Molecule Quality Report (MQR)
 Running an MQR is essentially aligning single molecules to a reference.<br/>
